@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<title>HOME 82 ROLEPLAY | Calcul Dirty Money</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="ring"></div></div>
+<div id="fire" aria-hidden="true">
+  <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+  <span class="flame f4"></span><span class="flame f5"></span>
+</div>
+<canvas id="particles"></canvas>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <img class="logo-img" src="logo.png" alt="HOME 82 ROLEPLAY logo" width="295" height="129">
+      <h1>HOME 82 ROLEPLAY<span>Private Cash Intelligence</span></h1>
+    </div>
+    <button class="btn danger" id="resetBtn" type="button">Reset All</button>
+  </header>
+
+  <section class="glass hero">
+    <h2 class="main-title">CALCUL DIRTY MONEY</h2>
+    <div class="label">Total Balance</div>
+    <div class="balance" id="grandTotal">$0</div>
+    <div class="sub"><span id="heroUnits">0</span> units counted</div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+  <section class="glass commission">
+    <h2>Commission Calculator</h2>
+    <div class="pct-row">
+      <div class="pct-input-wrap">
+        <input type="number" id="pctInput" class="pct-input" min="0" max="100" step="0.01" inputmode="decimal" value="0" aria-label="Commission percentage">
+        <span>%</span>
+      </div>
+      <input type="range" id="pctSlider" min="0" max="100" step="0.01" value="0" aria-label="Commission percentage slider">
+    </div>
+    <p class="hint">Enter any percentage from 0% to 100%, or drag the slider. Commission is always calculated from the original total.</p>
+  </section>
+
+  <section class="grid">
+    <article class="glass stat">
+      <div class="stat-label">Total Balance</div>
+      <div class="stat-value" id="dashTotal">$0</div>
+      <div class="stat-note">Original amount before commission</div>
+    </article>
+    <article class="glass stat">
+      <div class="stat-label">Commission Percentage</div>
+      <div class="stat-value" id="dashPct">0%</div>
+      <div class="stat-note">Selected by you</div>
+    </article>
+    <article class="glass stat">
+      <div class="stat-label">Commission Amount</div>
+      <div class="stat-value" id="dashCommission">$0</div>
+      <div class="stat-note">Deducted from the total</div>
+    </article>
+    <article class="glass stat stat-hot">
+      <div class="stat-label">Remaining Amount</div>
+      <div class="stat-value" id="dashRemaining">$0</div>
+      <div class="stat-note">Final amount after commission</div>
+    </article>
+  </section>
+
+  <section class="glass summary">
+    <h2>Financial Summary</h2>
+    <div class="row"><span>Bundle Note Total</span><strong id="sum-bundle">$0</strong></div>
+    <div class="row"><span>Fourlar Cash Total</span><strong id="sum-fourlar">$0</strong></div>
+    <div class="row"><span>Rolls Cash Total</span><strong id="sum-rolls">$0</strong></div>
+    <div class="row"><span>Total Units</span><strong id="sumUnits">0</strong></div>
+    <div class="row total"><span>Grand Total (USD)</span><strong id="sumGrand">$0</strong></div>
+  </section>
+
+  <footer class="site-footer">
+    <p>HOME82 &copy; 2026 | <span class="create-by">CREATE BY <span class="dev-name">SMOTCHI7</span></span></p>
+  </footer>
+</div>
+
+<footer class="site-footer">
+  <p class="footer-text">HOME82 &copy; 2026 <span class="sep">|</span> CREATE BY <span class="dev-name">SMOTCHI7</span></p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="glass">
+    <h3 id="modalTitle">Reset all quantities?</h3>
+    <p>This will set every count back to zero. Your totals will be cleared. This action cannot be undone.</p>
+    <div class="btns">
+      <button class="btn" id="cancelReset" type="button">Cancel</button>
+      <button class="btn danger" id="confirmReset" type="button">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
